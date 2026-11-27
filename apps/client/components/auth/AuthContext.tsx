@@ -90,6 +90,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void loadInitialUser();
 
     const handleAuthChange = () => {
+      const accessToken = sessionStorage.getItem("accessToken");
+
+      if (!accessToken) {
+        setUser(null);
+        setLoading(false);
+        return;
+      }
+
       void reloadUser();
     };
 

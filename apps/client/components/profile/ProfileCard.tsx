@@ -63,7 +63,6 @@ export default function ProfileCard() {
 
         if (!response.ok) {
           sessionStorage.removeItem("accessToken");
-          window.dispatchEvent(new Event("auth-change"));
           router.replace("/login");
           return;
         }
@@ -89,7 +88,6 @@ export default function ProfileCard() {
         }
       } catch {
         sessionStorage.removeItem("accessToken");
-        window.dispatchEvent(new Event("auth-change"));
         router.replace("/login");
       } finally {
         setIsLoading(false);

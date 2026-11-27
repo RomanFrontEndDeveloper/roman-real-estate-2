@@ -16,7 +16,6 @@ const refreshAccessToken = async (): Promise<string | null> => {
 
     if (!response.ok) {
       sessionStorage.removeItem("accessToken");
-      window.dispatchEvent(new Event("auth-change"));
       return null;
     }
 
@@ -24,7 +23,6 @@ const refreshAccessToken = async (): Promise<string | null> => {
 
     if (!data.accessToken) {
       sessionStorage.removeItem("accessToken");
-      window.dispatchEvent(new Event("auth-change"));
       return null;
     }
 
@@ -33,7 +31,6 @@ const refreshAccessToken = async (): Promise<string | null> => {
     return data.accessToken;
   } catch {
     sessionStorage.removeItem("accessToken");
-    window.dispatchEvent(new Event("auth-change"));
     return null;
   }
 };
